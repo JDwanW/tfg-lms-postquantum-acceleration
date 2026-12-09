@@ -1,6 +1,8 @@
 
     #include "keccak.h"
     #include <string.h>
+    #include <stdio.h>
+    #include <inttypes.h>
 
     static const uint64_t round_constants[24] = {
         UINT64_C(0x0000000000000001),
@@ -139,6 +141,11 @@
     {
         memset(ctx->state, 0, sizeof(ctx->state));
         ctx->position = 0;
+        // Create or clear the file "data.txt" at the start of the SHAKE256 operation
+        FILE *fp = fopen("data.txt", "w");
+        if (fp != NULL) {
+            fclose(fp);
+        }
     }
 
 
