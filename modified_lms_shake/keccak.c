@@ -48,8 +48,9 @@
         return (value << shift) | (value >> (64 - shift));
     }
 
-    static void dump_state_to_file(FILE *f, const uint64_t state[25])
+   static void dump_state_to_file(FILE *f, const char *label, const uint64_t state[25])
     {
+        fprintf(f, "%s\n", label);
         for (unsigned int i = 0; i < 25; i++) {
             fprintf(f, "%016" PRIx64 "\n", state[i]);
         }
@@ -62,7 +63,7 @@
 
         FILE *fp = fopen("data.txt", "a");
         if (fp != NULL) {
-            dump_state_to_file(fp, state);
+            dump_state_to_file(fp, "In", state);
         }
 
         for (unsigned int round = 0; round < 24; round++) {
@@ -117,7 +118,7 @@
             state[0] ^= round_constants[round];
         }
         if (fp != NULL) {
-            dump_state_to_file(fp, state);
+            dump_state_to_file(fp, "Out", state);
             fclose(fp);
         }
     }
